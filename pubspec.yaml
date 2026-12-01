@@ -1,0 +1,24 @@
+name: crafty_bay
+description: CraftyBay e-commerce app (Clean Architecture + Riverpod)
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1        # state management
+  dio: ^5.4.3+1                   # API call
+  shared_preferences: ^2.2.3      # token save
+  cached_network_image: ^3.3.1    # network image cache
+  url_launcher: ^6.3.0            # SSL payment page open
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
