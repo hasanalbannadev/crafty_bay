@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 
 /// নতুন page খোলার shortcut
-Future<T?> pushPage<T>(BuildContext context, Widget page) =>
-    Navigator.of(context).push<T>(MaterialPageRoute(builder: (_) => page));
+/// `name` দিলে route এর নাম থাকে (login এর পর্দাগুলো একসাথে বন্ধ করতে লাগে)
+Future<T?> pushPage<T>(BuildContext context, Widget page, {String? name}) =>
+    Navigator.of(context).push<T>(MaterialPageRoute(
+      settings: RouteSettings(name: name),
+      builder: (_) => page,
+    ));
 
 /// নিচে ছোট message (snackbar) দেখায়
 void showMessage(BuildContext context, Object message, {bool error = false}) {

@@ -11,7 +11,7 @@ class ShippingAddress {
 }
 
 class OrderEntity {
-  final String id, status, paymentMethod, createdAt;
+  final String id, status, paymentMethod, createdAt, transactionId;
   final double totalAmount;
   final List<String> itemLines; // "Shoe × 2" এই ধরনের লাইন
   final ShippingAddress shipping;
@@ -24,6 +24,7 @@ class OrderEntity {
     required this.totalAmount,
     required this.itemLines,
     required this.shipping,
+    this.transactionId = '',
   });
 
   /// pending / confirmed / processing থাকলে cancel করা যায়

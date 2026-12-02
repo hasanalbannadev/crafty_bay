@@ -12,11 +12,11 @@ class ReviewRepositoryImpl implements ReviewRepository {
       _remote.getReviews(productId, page, count);
 
   @override
-  Future<void> createReview(String productId, String comment, int rating) =>
+  Future<void> createReview(String productId, String comment, {int? rating}) =>
       _remote.create(productId, comment, rating);
 
   @override
-  Future<void> updateReview(String reviewId, String comment, int rating) =>
+  Future<void> updateReview(String reviewId, String comment, {int? rating}) =>
       _remote.update(reviewId, comment, rating);
 
   @override

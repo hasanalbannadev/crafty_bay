@@ -5,6 +5,7 @@ import '../../core/utils/ui_utils.dart';
 import '../screens/profile_screen.dart';
 import '../screens/search_screen.dart';
 import 'app_logo.dart';
+import 'login_guard.dart';
 
 /// Home এর উপরের অংশ: logo, তিনটা গোল icon, আর search box
 class HomeHeader extends StatelessWidget {
@@ -21,7 +22,11 @@ class HomeHeader extends StatelessWidget {
       Row(children: [
         const AppLogo(size: 26, horizontal: true),
         const Spacer(),
-        _RoundIcon(Icons.person_outline, () => pushPage(context, const ProfileScreen())),
+        _RoundIcon(Icons.person_outline, () async {
+          if (await ensureLoggedIn(context) && context.mounted) {
+            pushPage(context, const ProfileScreen());
+          }
+        }),
         const SizedBox(width: 8),
         _RoundIcon(Icons.call_outlined, () => showMessage(context, 'Support শীঘ্রই আসছে')),
         const SizedBox(width: 8),

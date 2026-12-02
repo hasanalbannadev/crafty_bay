@@ -37,6 +37,14 @@ class AdminRepositoryImpl implements AdminRepository {
   Future<void> deleteSlide(String id) => _r.deleteSlide(id);
 
   @override
+  Future<void> confirmTransaction({
+    required String status,
+    required String tranId,
+    required num amount,
+  }) =>
+      _r.confirmTransaction(status: status, tranId: tranId, amount: amount);
+
+  @override
   Future<void> updateOrder(String id, Map<String, dynamic> data) =>
       _r.updateOrder(id, data);
   @override

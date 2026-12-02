@@ -8,6 +8,7 @@ import '../../core/utils/validators.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/app_text_field.dart';
+import '../widgets/login_guard.dart';
 import '../widgets/primary_button.dart';
 import 'complete_profile_screen.dart';
 import 'otp_screen.dart';
@@ -36,12 +37,13 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
     if (!_form.currentState!.validate()) return;
     final email = _email.text.trim();
     try {
-      // সফল হলে AuthGate নিজেই Home দেখাবে
       await ref.read(authProvider.notifier).login(email, _password.text);
+      if (mounted) finishAuth(context);
     } on ApiException catch (e) {
       // Email verify করা না থাকলে OTP পর্দায় পাঠাই
       if (e.message.toLowerCase().contains('verif') && mounted) {
-        pushPage(context, OtpScreen(email: email, password: _password.text));
+        pushPage(context, OtpScreen(email: email, password: _password.text),
+            name: authRoute);
         return;
       }
       rethrow;
@@ -57,6 +59,7 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
     pushPage(
       context,
       CompleteProfileScreen(email: _email.text.trim(), password: _password.text),
+      name: authRoute,
     );
   }
 

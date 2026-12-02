@@ -8,6 +8,7 @@ import '../../core/network/api_exception.dart';
 import '../../core/utils/ui_utils.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/app_logo.dart';
+import '../widgets/login_guard.dart';
 import '../widgets/otp_input.dart';
 import '../widgets/primary_button.dart';
 
@@ -58,7 +59,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     final auth = ref.read(authProvider.notifier);
     await auth.verifyOtp(widget.email, _code);
     await auth.login(widget.email, widget.password);
-    if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+    if (mounted) finishAuth(context);
   }
 
   Future<void> _resend() async {

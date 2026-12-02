@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/utils/ui_utils.dart';
 import '../providers/wishlist_provider.dart';
+import 'login_guard.dart';
 
 /// ছোট teal বক্সের ভিতরে heart। চাপলে wishlist এ যোগ / বাদ হয়
 class WishlistButton extends ConsumerWidget {
@@ -19,6 +20,9 @@ class WishlistButton extends ConsumerWidget {
     return InkWell(
       onTap: () async {
         try {
+          if (!await ensureLoggedIn(context)) return;
+          // login এর পর wishlist নতুন করে আসা পর্যন্ত অপেক্ষা
+          await ref.read(wishlistProvider.future);
           await ref.read(wishlistProvider.notifier).toggle(productId);
         } catch (e) {
           if (context.mounted) showMessage(context, e, error: true);

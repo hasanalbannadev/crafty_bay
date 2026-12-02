@@ -13,14 +13,19 @@ class ReviewRemoteDataSource {
     return asList(body).map(ReviewModel.fromJson).toList();
   }
 
-  Future<void> create(String productId, String comment, int rating) async {
-    await _api.post(ApiConstants.review,
-        data: {'product': productId, 'comment': comment, 'rating': rating});
+  Future<void> create(String productId, String comment, int? rating) async {
+    await _api.post(ApiConstants.review, data: {
+      'product': productId,
+      'comment': comment,
+      if (rating != null) 'rating': rating,
+    });
   }
 
-  Future<void> update(String id, String comment, int rating) async {
-    await _api.patch('${ApiConstants.reviews}/$id',
-        data: {'comment': comment, 'rating': rating});
+  Future<void> update(String id, String comment, int? rating) async {
+    await _api.patch('${ApiConstants.reviews}/$id', data: {
+      'comment': comment,
+      if (rating != null) 'rating': rating,
+    });
   }
 
   Future<void> delete(String id) async {

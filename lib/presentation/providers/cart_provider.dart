@@ -3,15 +3,38 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/entities/cart_item_entity.dart';
 import '../../domain/repositories/cart_repository.dart';
 import '../../domain/usecases/cart_usecases.dart';
+import 'auth_provider.dart';
 import 'repository_providers.dart';
 
+/// Login না থাকলে cart ফোনে (guest), login থাকলে server এ।
+/// Login করার মুহূর্তে guest cart এর জিনিস server এ তুলে দেওয়া হয়।
 class CartNotifier extends AsyncNotifier<List<CartItemEntity>> {
-  CartRepository get _repo => ref.read(cartRepositoryProvider);
+  bool get _loggedIn => ref.read(authProvider).valueOrNull != null;
+
+  CartRepository get _repo => _loggedIn
+      ? ref.read(cartRepositoryProvider)
+      : ref.read(guestCartRepositoryProvider);
 
   @override
-  Future<List<CartItemEntity>> build() => GetCartUseCase(_repo)();
+  Future<List<CartItemEntity>> build() async {
+    final userId = ref.watch(authProvider.select((a) => a.valueOrNull?.id));
+    if (userId == null) return GetCartUseCase(_repo)();
+    await _syncGuestCart();
+    return GetCartUseCase(ref.read(cartRepositoryProvider))();
+  }
 
-  /// Server এ পরিবর্তন করার পর cart আবার নিয়ে আসি
+  Future<void> _syncGuestCart() async {
+    final guest = ref.read(guestCartRepositoryProvider);
+    final server = ref.read(cartRepositoryProvider);
+    final lines = await guest.getCart();
+    if (lines.isEmpty) return;
+    for (final l in lines) {
+      await server.addToCart(l.product.id,
+          quantity: l.quantity, color: l.color, size: l.size);
+    }
+    await guest.clear();
+  }
+
   Future<void> _reload() async {
     state = AsyncData(await GetCartUseCase(_repo)());
   }

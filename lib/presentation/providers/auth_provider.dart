@@ -4,10 +4,7 @@ import '../../core/network/api_exception.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/usecases/auth_usecases.dart';
-import 'cart_provider.dart';
-import 'order_provider.dart';
 import 'repository_providers.dart';
-import 'wishlist_provider.dart';
 
 /// State = এখন login করা user (null মানে login নেই)
 class AuthNotifier extends AsyncNotifier<UserEntity?> {
@@ -30,7 +27,6 @@ class AuthNotifier extends AsyncNotifier<UserEntity?> {
 
   Future<void> login(String email, String password) async {
     final user = await LoginUseCase(_repo)(email, password);
-    _resetUserData();
     state = AsyncData(user);
   }
 
@@ -48,15 +44,7 @@ class AuthNotifier extends AsyncNotifier<UserEntity?> {
 
   Future<void> logout() async {
     await LogoutUseCase(_repo)();
-    _resetUserData();
     state = const AsyncData(null);
-  }
-
-  /// আগের user এর cart/wishlist/order যেন নতুন user এ না দেখায়
-  void _resetUserData() {
-    ref.invalidate(cartProvider);
-    ref.invalidate(wishlistProvider);
-    ref.invalidate(ordersProvider);
   }
 }
 

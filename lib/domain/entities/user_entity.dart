@@ -1,5 +1,6 @@
 class UserEntity {
   final String id, firstName, lastName, email, phone, city, address, avatarUrl;
+  final String role;
 
   const UserEntity({
     required this.id,
@@ -10,7 +11,11 @@ class UserEntity {
     required this.city,
     required this.address,
     required this.avatarUrl,
+    this.role = '',
   });
 
   String get fullName => '$firstName $lastName'.trim();
+
+  /// Admin হলে Profile এ "Admin Panel" দেখায়
+  bool get isAdmin => role.toLowerCase() == 'admin';
 }

@@ -16,6 +16,13 @@ abstract class AdminRepository {
   Future<void> createSlide(Map<String, dynamic> data);
   Future<void> deleteSlide(String id);
 
+  /// Payment হয়ে গেছে জানানো (orders/transaction)
+  Future<void> confirmTransaction({
+    required String status,
+    required String tranId,
+    required num amount,
+  });
+
   Future<void> updateOrder(String id, Map<String, dynamic> data);
   Future<void> deleteOrder(String id);
 }

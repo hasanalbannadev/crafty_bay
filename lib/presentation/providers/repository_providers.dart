@@ -4,6 +4,7 @@ import '../../core/di/core_providers.dart';
 import '../../data/datasources/admin_remote_datasource.dart';
 import '../../data/datasources/auth_remote_datasource.dart';
 import '../../data/datasources/cart_remote_datasource.dart';
+import '../../data/datasources/local_cart_datasource.dart';
 import '../../data/datasources/catalog_remote_datasource.dart';
 import '../../data/datasources/order_remote_datasource.dart';
 import '../../data/datasources/product_remote_datasource.dart';
@@ -13,6 +14,7 @@ import '../../data/repositories/admin_repository_impl.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../data/repositories/cart_repository_impl.dart';
 import '../../data/repositories/catalog_repository_impl.dart';
+import '../../data/repositories/guest_cart_repository_impl.dart';
 import '../../data/repositories/order_repository_impl.dart';
 import '../../data/repositories/product_repository_impl.dart';
 import '../../data/repositories/review_repository_impl.dart';
@@ -21,6 +23,7 @@ import '../../domain/repositories/admin_repository.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/cart_repository.dart';
 import '../../domain/repositories/catalog_repository.dart';
+import '../../domain/repositories/guest_cart_repository.dart';
 import '../../domain/repositories/order_repository.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../../domain/repositories/review_repository.dart';
@@ -46,6 +49,13 @@ final reviewRepositoryProvider = Provider<ReviewRepository>((ref) =>
 
 final cartRepositoryProvider = Provider<CartRepository>((ref) =>
     CartRepositoryImpl(CartRemoteDataSource(ref.watch(apiClientProvider))));
+
+/// Login ছাড়া user এর cart (ফোনে)
+final guestCartRepositoryProvider = Provider<GuestCartRepository>((ref) =>
+    GuestCartRepositoryImpl(
+      LocalCartDataSource(ref.watch(sharedPrefsProvider)),
+      ref.watch(productRepositoryProvider),
+    ));
 
 final wishlistRepositoryProvider = Provider<WishlistRepository>((ref) =>
     WishlistRepositoryImpl(

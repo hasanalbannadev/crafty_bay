@@ -3,13 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/entities/wishlist_item_entity.dart';
 import '../../domain/repositories/wishlist_repository.dart';
 import '../../domain/usecases/wishlist_usecases.dart';
+import 'auth_provider.dart';
 import 'repository_providers.dart';
 
 class WishlistNotifier extends AsyncNotifier<List<WishlistItemEntity>> {
   WishlistRepository get _repo => ref.read(wishlistRepositoryProvider);
 
   @override
-  Future<List<WishlistItemEntity>> build() => GetWishlistUseCase(_repo)();
+  Future<List<WishlistItemEntity>> build() async {
+    // Guest এর wishlist নেই; login/logout হলে নিজে থেকে নতুন করে আসে
+    final userId = ref.watch(authProvider.select((a) => a.valueOrNull?.id));
+    if (userId == null) return [];
+    return GetWishlistUseCase(_repo)();
+  }
 
   /// Wishlist এ থাকলে সরায়, না থাকলে যোগ করে
   Future<void> toggle(String productId) async {

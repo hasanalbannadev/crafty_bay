@@ -28,4 +28,5 @@ class ApiConstants {
   static const wishlist = '/wishlist';
   static const orders = '/orders'; // POST এর জন্য /order
   static const order = '/order';
+  static const orderTransaction = '/orders/transaction'; // payment যাচাই
 }

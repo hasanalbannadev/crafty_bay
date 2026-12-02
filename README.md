@@ -63,6 +63,14 @@ lib/
 
 `CartScreen` → `cartProvider` → `GetCartUseCase` → `CartRepository` (interface) → `CartRepositoryImpl` → `CartRemoteDataSource` → `ApiClient` → server
 
+## Login কখন লাগে
+
+Login ছাড়াই Home, Categories, product, search, review পড়া, Cart এ জিনিস রাখা সব করা যায়।
+**Login লাগে শুধু:** Checkout, Wish List, Review লেখা/বদলানো, Profile।
+
+- Guest এর Cart ফোনে জমে (`LocalCartDataSource`, SharedPreferences)।
+- Checkout চাপলে login পর্দা আসে। Login শেষ হলে guest cart এর জিনিস নিজে থেকে server এর cart এ উঠে যায় (`CartNotifier`), তারপর Checkout খোলে।
+
 ## UI পর্দা ও API
 
 | পর্দা | API |
@@ -73,15 +81,15 @@ lib/
 | Enter OTP | verify-otp, resend-otp |
 | Home | slide-list, category-list, product-list (tag: popular/special/new) |
 | Categories / Electronics | category-list, product-list?category= |
-| Product Details | read-product-by-id, read-brand, add-to-cart, add-to-wishlist |
+| Product Details | read-product-by-id, read-brand, add-to-cart (guest হলে ফোনে), add-to-wishlist |
 | Reviews / Create Review | review-list, create-review, update-review, delete-review |
 | Cart | cart-item-list, update-cart-item, delete-cart-item |
 | Checkout (বাড়তি) | create-order (cod / ssl) |
 | Wish List | wishlist-item-list, delete-wishlist-item |
 | Profile, My Orders (বাড়তি) | update-my-profile, order-list, read-order, cancel-order |
+| **Admin Panel** (শুধু admin user) | brand-list, read-brand, create/update/delete-brand, category-list, read-category, create/update/delete-category, read-product-by-slug, create/update/delete-product, slide-list, create/delete-slide, order-list, update-order, delete-order, orders/transaction |
 
-Admin API (create/update/delete brand, category, product, slide, order) `AdminRepository` এ তৈরি আছে, কিন্তু UI তে admin panel নেই।
-`read-category` ও `read-product-by-slug` data layer এ আছে (usecase সহ), UI তে এখনো ব্যবহার হয়নি।
+Admin Panel খোলে Profile এর "Admin Panel" বাটন থেকে, শুধু যে user এর `role` admin।
 
 ## জানা দরকার
 
@@ -90,3 +98,17 @@ Admin API (create/update/delete brand, category, product, slide, order) `AdminRe
 - **Home এর Popular / Special / New:** product এর `tags` এ `popular`, `special`, `new` থাকলে সেগুলো দেখায়। না থাকলে সব product দেখায়।
 - **Search:** API তে search নেই, তাই product এনে নামে filter করা হয়।
 - **JSON parsing:** Postman এ response এর নমুনা ছিল না, তাই parsing একটু নমনীয় করা আছে (`core/utils/json_utils.dart`)। কোনো field না দেখালে ঐ API এর আসল response দেখে `data/models/` এর `fromJson` ঠিক করুন।
+- **Image এর সাথে পার্থক্য (API এর কারণে):** Email পর্দায় password ঘর ও "Create Account" আছে, কারণ API login এ password চায়। Create Review এ star নেই (image এর মতো)।
+- **Review/Product list** server এ token চাইলে guest এর জন্য error আসতে পারে (Postman এ `token` header ছিল)।
+
+## Test (শুধু unit আর widget)
+
+```bash
+flutter test                 # সব
+flutter test test/unit       # শুধু unit
+flutter test test/widget     # শুধু widget
+```
+
+- `test/helpers/` এ fake repository আর `TestEnv`; server লাগে না।
+- `test/unit/` : JSON parsing, model, usecase, auth, cart, guest cart → server sync, admin body।
+- `test/widget/` : সব পর্দা, guest/checkout login flow, admin panel।

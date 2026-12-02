@@ -9,14 +9,16 @@ import 'api_exception.dart';
 class ApiClient {
   final Dio _dio;
 
-  ApiClient(TokenStorage storage)
-      : _dio = Dio(BaseOptions(
-          baseUrl: ApiConstants.baseUrl,
-          // Render free server ঘুমিয়ে থাকলে প্রথম call ধীর হয়
-          connectTimeout: const Duration(seconds: 40),
-          receiveTimeout: const Duration(seconds: 40),
-          headers: {'Content-Type': 'application/json'},
-        )) {
+  /// `dio` শুধু test এ fake server বসানোর জন্য, app এ দিতে হয় না
+  ApiClient(TokenStorage storage, {Dio? dio})
+      : _dio = dio ??
+            Dio(BaseOptions(
+              baseUrl: ApiConstants.baseUrl,
+              // Render free server ঘুমিয়ে থাকলে প্রথম call ধীর হয়
+              connectTimeout: const Duration(seconds: 40),
+              receiveTimeout: const Duration(seconds: 40),
+              headers: {'Content-Type': 'application/json'},
+            )) {
     _dio.interceptors.add(
       InterceptorsWrapper(onRequest: (options, handler) {
         final token = storage.token;

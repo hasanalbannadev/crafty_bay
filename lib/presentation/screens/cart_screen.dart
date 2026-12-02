@@ -8,12 +8,22 @@ import '../providers/cart_provider.dart';
 import '../widgets/async_view.dart';
 import '../widgets/bottom_action_bar.dart';
 import '../widgets/cart_item_tile.dart';
+import '../widgets/login_guard.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/tab_app_bar.dart';
 import 'checkout_sheet.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
+
+  /// Login এখানেই লাগে: না থাকলে login পর্দা, তারপর checkout
+  Future<void> _checkout(BuildContext context) async {
+    final container = ProviderScope.containerOf(context);
+    if (!await ensureLoggedIn(context)) return;
+    // guest cart server এ উঠে শেষ হওয়া পর্যন্ত অপেক্ষা
+    await container.read(cartProvider.future);
+    if (context.mounted) showCheckoutSheet(context);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -57,7 +67,7 @@ class CartScreen extends ConsumerWidget {
                   label: 'Checkout',
                   // block body: Future ফেরত দেয় না, তাই button এ spinner ঘোরে না
                   onPressed: () {
-                    showCheckoutSheet(context);
+                    _checkout(context);
                   },
                 ),
               ),

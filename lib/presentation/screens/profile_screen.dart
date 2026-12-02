@@ -8,6 +8,7 @@ import '../providers/auth_provider.dart';
 import '../providers/nav_provider.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/primary_button.dart';
+import 'admin/admin_screen.dart';
 import 'orders_screen.dart';
 
 /// Profile দেখা ও edit (read-my-profile, update-my-profile), My Orders, Logout
@@ -61,7 +62,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final email = ref.watch(authProvider).valueOrNull?.email ?? '';
+    final user = ref.watch(authProvider).valueOrNull;
+    final email = user?.email ?? '';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile'), leading: const BackButton()),
@@ -100,6 +102,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 side: const BorderSide(color: AppColors.primary),
               ),
             ),
+            if (user?.isAdmin ?? false)
+              OutlinedButton.icon(
+                onPressed: () => pushPage(context, const AdminScreen()),
+                icon: const Icon(Icons.admin_panel_settings_outlined, size: 18),
+                label: const Text('Admin Panel'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(44),
+                  foregroundColor: AppColors.primary,
+                  side: const BorderSide(color: AppColors.primary),
+                ),
+              ),
             TextButton(
               onPressed: _logout,
               child: const Text('Logout', style: TextStyle(color: AppColors.danger)),

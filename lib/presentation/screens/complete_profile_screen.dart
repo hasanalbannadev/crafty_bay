@@ -7,6 +7,7 @@ import '../../core/utils/validators.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/app_text_field.dart';
+import '../widgets/login_guard.dart';
 import '../widgets/primary_button.dart';
 import 'otp_screen.dart';
 
@@ -54,7 +55,11 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
       'address': _address.text.trim(),
     });
     if (!mounted) return;
-    pushPage(context, OtpScreen(email: widget.email, password: widget.password));
+    pushPage(
+      context,
+      OtpScreen(email: widget.email, password: widget.password),
+      name: authRoute,
+    );
   }
 
   @override

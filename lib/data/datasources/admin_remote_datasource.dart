@@ -39,6 +39,17 @@ class AdminRemoteDataSource {
   Future<void> deleteSlide(String id) => _delete('${ApiConstants.slides}/$id');
 
   // Order
+  Future<void> confirmTransaction({
+    required String status,
+    required String tranId,
+    required num amount,
+  }) =>
+      _post(ApiConstants.orderTransaction, {
+        'status': status,
+        'tran_id': tranId,
+        'amount': amount % 1 == 0 ? amount.toInt().toString() : '$amount',
+      });
+
   Future<void> updateOrder(String id, Map<String, dynamic> d) =>
       _patch('${ApiConstants.orders}/$id', d);
   Future<void> deleteOrder(String id) => _delete('${ApiConstants.orders}/$id');

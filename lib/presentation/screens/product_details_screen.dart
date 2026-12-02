@@ -7,6 +7,7 @@ import '../../domain/entities/product_entity.dart';
 import '../providers/cart_provider.dart';
 import '../providers/catalog_providers.dart';
 import '../providers/product_providers.dart';
+import '../widgets/app_bottom_nav.dart';
 import '../widgets/async_view.dart';
 import '../widgets/bottom_action_bar.dart';
 import '../widgets/option_selectors.dart';
@@ -27,6 +28,7 @@ class ProductDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Product Details'), leading: const BackButton()),
+      bottomNavigationBar: const AppBottomNav(current: 2, detail: true),
       body: AsyncView<ProductEntity>(
         value: product,
         onRetry: () => ref.invalidate(productDetailProvider(productId)),

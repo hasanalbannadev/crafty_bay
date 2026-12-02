@@ -25,18 +25,22 @@ class AsyncView<T> extends StatelessWidget {
       ),
       error: (e, _) => Center(
         child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                e.toString(),
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textLight, fontSize: 13),
-              ),
-              if (onRetry != null)
-                TextButton(onPressed: onRetry, child: const Text('আবার চেষ্টা করুন')),
-            ],
+          padding: const EdgeInsets.all(8),
+          // জায়গা কম হলে (যেমন Home এর category সারি) লেখা ছোট হয়ে ঢোকে, overflow হয় না
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  e.toString(),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: AppColors.textLight, fontSize: 13),
+                ),
+                if (onRetry != null)
+                  TextButton(onPressed: onRetry, child: const Text('আবার চেষ্টা করুন')),
+              ],
+            ),
           ),
         ),
       ),

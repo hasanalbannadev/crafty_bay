@@ -43,11 +43,6 @@ class ReviewTile extends StatelessWidget {
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
             ),
           ),
-          if (review.rating > 0) ...[
-            const Icon(Icons.star, size: 14, color: AppColors.star),
-            const SizedBox(width: 2),
-            Text(review.rating.toStringAsFixed(1), style: const TextStyle(fontSize: 12)),
-          ],
           if (mine) ...[
             IconButton(
               visualDensity: VisualDensity.compact,

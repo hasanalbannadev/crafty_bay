@@ -8,8 +8,10 @@ import '../../domain/usecases/review_usecases.dart';
 import '../providers/auth_provider.dart';
 import '../providers/product_providers.dart';
 import '../providers/repository_providers.dart';
+import '../widgets/app_bottom_nav.dart';
 import '../widgets/async_view.dart';
 import '../widgets/bottom_action_bar.dart';
+import '../widgets/login_guard.dart';
 import '../widgets/review_tile.dart';
 import 'create_review_screen.dart';
 
@@ -35,6 +37,7 @@ class ReviewsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Reviews'), leading: const BackButton()),
+      bottomNavigationBar: const AppBottomNav(current: 2, detail: true),
       body: Column(children: [
         Expanded(
           child: AsyncView<List<ReviewEntity>>(
@@ -65,7 +68,12 @@ class ReviewsScreen extends ConsumerWidget {
           left: Text('Reviews ($count)',
               style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
           right: InkWell(
-            onTap: () => pushPage(context, CreateReviewScreen(productId: productId)),
+            onTap: () async {
+              // Review লিখতে login লাগে
+              if (await ensureLoggedIn(context) && context.mounted) {
+                pushPage(context, CreateReviewScreen(productId: productId));
+              }
+            },
             customBorder: const CircleBorder(),
             child: Container(
               width: 38,

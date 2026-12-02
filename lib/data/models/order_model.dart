@@ -10,6 +10,7 @@ class OrderModel extends OrderEntity {
     required super.totalAmount,
     required super.itemLines,
     required super.shipping,
+    required super.transactionId,
   });
 
   factory OrderModel.fromJson(Map<String, dynamic> j) {
@@ -36,6 +37,8 @@ class OrderModel extends OrderEntity {
       totalAmount: toDouble(
           j['total_amount'] ?? j['total'] ?? j['amount'] ?? j['total_price']),
       itemLines: lines,
+      transactionId:
+          str(j['tran_id'] ?? j['transaction_id'] ?? j['transactionId']),
       shipping: ShippingAddress(
         fullName: str(s['full_name']),
         address: str(s['address']),

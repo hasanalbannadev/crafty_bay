@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/auth_provider.dart';
-import 'email_screen.dart';
 import 'main_shell.dart';
 import 'splash_screen.dart';
 
-/// App এর প্রথম পর্দা: login আছে কিনা দেখে Splash / Login / Home এর একটা দেখায়
+/// App এর প্রথম পর্দা: Splash এর পর সরাসরি Home (guest ও দেখতে পারে)
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key});
 
@@ -23,6 +22,7 @@ class AuthGate extends ConsumerWidget {
         onRetry: () => ref.invalidate(authProvider),
       );
     }
-    return auth.value == null ? const EmailScreen() : const MainShell();
+    // Login ছাড়াই সবাই Home দেখতে পারে; login লাগে শুধু checkout এ
+    return const MainShell();
   }
 }
