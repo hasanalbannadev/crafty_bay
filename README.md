@@ -166,7 +166,7 @@ The admin endpoints of the Postman collection are implemented in the data layer 
 
 ```bash
 # 1. Clone
-git clone https://github.com/<your-username>/crafty_bay.git
+git clone https://github.com/hasanalbannadev/crafty_bay.git
 cd crafty_bay
 
 # 2. Generate the platform folders once (android, ios, web, windows)
@@ -225,8 +225,8 @@ flutter test --reporter expanded        # one line per test
 
 ## 👤 Author
 
-**MD Hasan Al Banna**
-GitHub: (https://github.com/hasanalbannadev) 
+**MD. Hasan Al Banna**
+GitHub: [@hasanalbannadev](https://github.com/hasanalbannadev)
 
 ## 📄 License
 
