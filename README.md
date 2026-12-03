@@ -225,8 +225,8 @@ flutter test --reporter expanded        # one line per test
 
 ## 👤 Author
 
-**Your Name**
-GitHub: [@your-username](https://github.com/your-username) · LinkedIn: [your-profile](https://www.linkedin.com/in/your-profile)
+**MD Hasan Al Banna**
+GitHub: (https://github.com/hasanalbannadev) 
 
 ## 📄 License
 
