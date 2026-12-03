@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 
-/// নিচের হালকা teal বার: বামে লেখা (Price / Total / Reviews), ডানে বাটন
+/// Light teal bottom bar: text on the left (Price / Total / Reviews), button on the right
 class BottomActionBar extends StatelessWidget {
   final Widget left;
   final Widget right;

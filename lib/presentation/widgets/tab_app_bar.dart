@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/nav_provider.dart';
 
-/// Categories / Cart / Wish tab এর উপরের bar। পিছনের তীর চাপলে Home tab এ যায়
+/// App bar of the Categories / Cart / Wish tabs. The back arrow goes to the Home tab
 class TabAppBar extends ConsumerWidget implements PreferredSizeWidget {
   final String title;
 

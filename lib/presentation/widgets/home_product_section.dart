@@ -8,7 +8,7 @@ import 'async_view.dart';
 import 'product_card.dart';
 import 'section_header.dart';
 
-/// Home এর একটা product section (Popular / Special / New) — আড়াআড়ি scroll হয়
+/// One product section of Home (Popular / Special / New), scrolls horizontally
 class HomeProductSection extends ConsumerWidget {
   final String title;
   final String tag;
@@ -30,7 +30,7 @@ class HomeProductSection extends ConsumerWidget {
           value: products,
           onRetry: () => ref.invalidate(homeProductsProvider(tag)),
           builder: (list) => list.isEmpty
-              ? const Center(child: Text('কোনো product নেই'))
+              ? const Center(child: Text('No products found'))
               : ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: list.length,

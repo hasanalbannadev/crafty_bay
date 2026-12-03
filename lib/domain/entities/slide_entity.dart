@@ -1,4 +1,4 @@
-/// Home এর banner slide। product / brand / category যেকোনো একটার সাথে যুক্ত থাকতে পারে
+/// A Home banner slide. It can link to a product, a brand or a category
 class SlideEntity {
   final String id, photoUrl, description;
   final String? productId, brandId, categoryId;

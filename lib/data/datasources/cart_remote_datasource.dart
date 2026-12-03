@@ -2,14 +2,26 @@ import '../../core/constants/api_constants.dart';
 import '../../core/network/api_client.dart';
 import '../../core/utils/json_utils.dart';
 import '../models/cart_item_model.dart';
+import 'product_remote_datasource.dart';
 
 class CartRemoteDataSource {
   final ApiClient _api;
-  const CartRemoteDataSource(this._api);
+  final ProductRemoteDataSource _products;
+  const CartRemoteDataSource(this._api, this._products);
 
   Future<List<CartItemModel>> getCart() async {
     final body = await _api.get(ApiConstants.cart);
-    return asList(body).map(CartItemModel.fromJson).toList();
+    final items = asList(body).map(CartItemModel.fromJson).toList();
+    // The server may send only a product id; load the full product then.
+    return Future.wait(items.map((i) async => i.product.title.isNotEmpty
+        ? i
+        : CartItemModel(
+            id: i.id,
+            product: await _products.getById(i.product.id),
+            quantity: i.quantity,
+            color: i.color,
+            size: i.size,
+          )));
   }
 
   Future<void> add(String productId,

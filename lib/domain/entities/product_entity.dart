@@ -21,6 +21,6 @@ class ProductEntity {
     required this.quantity,
   });
 
-  /// প্রথম photo (card এ দেখানোর জন্য)
+  /// First photo (shown on cards)
   String get image => photos.isNotEmpty ? photos.first : '';
 }

@@ -11,7 +11,7 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
-      // SharedPreferences একবারই তৈরি হয়, তারপর পুরো app এ provider দিয়ে পাওয়া যায়
+      // SharedPreferences is created once and then shared through a provider
       overrides: [sharedPrefsProvider.overrideWithValue(prefs)],
       child: const CraftyBayApp(),
     ),

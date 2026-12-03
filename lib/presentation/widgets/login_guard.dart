@@ -5,11 +5,11 @@ import '../../core/utils/ui_utils.dart';
 import '../providers/auth_provider.dart';
 import '../screens/email_screen.dart';
 
-/// Login এর পর্দাগুলোর (Email, Complete Profile, OTP) route নাম
+/// Route name of the sign in screens (Email, OTP, Complete Profile)
 const authRoute = 'auth';
 
-/// Login না থাকলে login পর্দা খোলে। Login হলে true ফেরত দেয়।
-/// শুধু checkout, wishlist, review, profile এর মতো জায়গায় ডাকা হয়।
+/// Opens the sign in screens when nobody is signed in. Returns true once signed in.
+/// Only used for checkout, wishlist, reviews and the profile.
 Future<bool> ensureLoggedIn(BuildContext context) async {
   final container = ProviderScope.containerOf(context);
   if (container.read(authProvider).valueOrNull != null) return true;
@@ -17,7 +17,7 @@ Future<bool> ensureLoggedIn(BuildContext context) async {
   return container.read(authProvider).valueOrNull != null;
 }
 
-/// Login শেষ: login এর সব পর্দা বন্ধ করে আগের পর্দায় ফেরে
+/// Sign in finished: closes the sign in screens and returns to the previous screen
 void finishAuth(BuildContext context) {
   Navigator.of(context).popUntil((r) => r.settings.name != authRoute);
 }

@@ -15,6 +15,6 @@ class BrandModel extends BrandEntity {
         title: str(j['title']),
         slug: str(j['slug']),
         description: str(j['description']),
-        icon: str(j['icon']),
+        icon: firstImage(j, ['icon', 'image', 'logo', 'photo', 'photo_url']),
       );
 }

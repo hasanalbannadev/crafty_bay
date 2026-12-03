@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../domain/entities/product_entity.dart';
 import 'product_card.dart';
 
-/// ৩ কলামের product grid (Wish List ও Category page এ ব্যবহার হয়)
+/// 3 column product grid (used by the wish list and category pages)
 class ProductGrid extends StatelessWidget {
   final List<ProductEntity> products;
 

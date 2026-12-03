@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import 'net_image.dart';
 
-/// Product details এর উপরের ছবি slider + dot indicator
+/// Image slider with dot indicators at the top of product details
 class ProductGallery extends StatefulWidget {
   final List<String> photos;
 

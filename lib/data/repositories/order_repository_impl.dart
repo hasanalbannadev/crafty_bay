@@ -25,7 +25,7 @@ class OrderRepositoryImpl implements OrderRepository {
       redirectUrl: redirectUrl,
     );
     if (paymentMethod != 'ssl') return null;
-    // Response এর ভিতরে payment gateway এর URL খুঁজে নিই
+    // Look for the payment gateway URL inside the response
     return findString(body, [
       'payment_url',
       'paymentUrl',

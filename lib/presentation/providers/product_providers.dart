@@ -6,7 +6,7 @@ import '../../domain/usecases/product_usecases.dart';
 import '../../domain/usecases/review_usecases.dart';
 import 'repository_providers.dart';
 
-/// Product list এর filter। family provider এ key হিসেবে লাগে বলে ==/hashCode আছে
+/// Filter for the product list. It has ==/hashCode because it is used as a family provider key
 class ProductQuery {
   final String? category, brand, tag;
   final int page, count;
@@ -43,8 +43,8 @@ final productsProvider =
   );
 });
 
-/// Home এর Popular / Special / New section।
-/// tag দিয়ে খোঁজে, কোনো product এ ঐ tag না থাকলে সব product দেখায়।
+/// Popular / Special / New sections on Home.
+/// Looks products up by tag and shows all products when none has that tag.
 final homeProductsProvider =
     FutureProvider.family<List<ProductEntity>, String>((ref, tag) async {
   final tagged = await ref.watch(
@@ -54,7 +54,7 @@ final homeProductsProvider =
   return ref.watch(productsProvider(const ProductQuery(count: 10)).future);
 });
 
-/// Product details page এর জন্য (read-product-by-id)
+/// For the product details page (read-product-by-id)
 final productDetailProvider = FutureProvider.family<ProductEntity, String>(
   (ref, id) => GetProductByIdUseCase(ref.watch(productRepositoryProvider))(id),
 );

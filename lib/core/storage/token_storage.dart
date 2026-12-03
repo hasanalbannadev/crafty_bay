@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Login token ফোনে save করে রাখে, যাতে app বন্ধ করে খুললেও login থাকে
+/// Saves the login token on the phone so the user stays signed in after a restart
 class TokenStorage {
   static const _key = 'auth_token';
   final SharedPreferences _prefs;

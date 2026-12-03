@@ -5,7 +5,7 @@ import '../providers/product_providers.dart';
 import '../widgets/async_view.dart';
 import '../widgets/product_grid.dart';
 
-/// Search পর্দা। API তে search param নেই, তাই product এনে নামের মিল দেখে filter করা হয়
+/// Search screen. The API has no search parameter, so products are loaded and filtered by name
 class SearchScreen extends ConsumerStatefulWidget {
   final String initialQuery;
 
@@ -54,7 +54,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               ? list
               : list.where((p) => p.title.toLowerCase().contains(q)).toList();
           return result.isEmpty
-              ? const Center(child: Text('কিছু পাওয়া যায়নি'))
+              ? const Center(child: Text('Nothing found'))
               : ProductGrid(products: result);
         },
       ),

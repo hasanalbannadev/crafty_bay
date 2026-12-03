@@ -5,8 +5,8 @@ import '../../core/constants/app_colors.dart';
 import '../providers/cart_provider.dart';
 import '../providers/nav_provider.dart';
 
-/// Home, Categories, Cart, Wish bar। MainShell আর detail পর্দাগুলোতে একই bar।
-/// `detail: true` হলে চাপলে খোলা পর্দা বন্ধ করে ওই tab এ যায়।
+/// Home, Categories, Cart, Wish bar, shared by the main shell and the detail screens.
+/// With `detail: true` a tap closes the open screens and jumps to that tab.
 class AppBottomNav extends ConsumerWidget {
   final int? current;
   final bool detail;

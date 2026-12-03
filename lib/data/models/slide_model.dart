@@ -13,7 +13,7 @@ class SlideModel extends SlideEntity {
 
   factory SlideModel.fromJson(Map<String, dynamic> j) => SlideModel(
         id: idOf(j) ?? '',
-        photoUrl: str(j['photo_url']),
+        photoUrl: firstImage(j, ['photo_url', 'photo', 'image', 'image_url', 'thumbnail', 'banner']),
         description: str(j['description']),
         productId: idOf(j['product']),
         brandId: idOf(j['brand']),

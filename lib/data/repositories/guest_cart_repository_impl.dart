@@ -4,6 +4,7 @@ import '../../domain/repositories/product_repository.dart';
 import '../datasources/local_cart_datasource.dart';
 
 class GuestCartRepositoryImpl implements GuestCartRepository {
+  static int _counter = 0;
   final LocalCartDataSource _local;
   final ProductRepository _products;
   const GuestCartRepositoryImpl(this._local, this._products);
@@ -17,7 +18,7 @@ class GuestCartRepositoryImpl implements GuestCartRepository {
         items.add(CartItemEntity(
             id: l.id, product: p, quantity: l.quantity, color: l.color, size: l.size));
       } catch (_) {
-        // product আর নেই বা আনা যায়নি: লাইনটা বাদ
+        // The product no longer exists or could not be loaded: skip the line
       }
     }
     return items;
@@ -34,7 +35,8 @@ class GuestCartRepositoryImpl implements GuestCartRepository {
       lines[i] = lines[i].withQuantity(lines[i].quantity + quantity);
     } else {
       lines.add(LocalCartLine(
-        id: 'g${DateTime.now().microsecondsSinceEpoch}',
+        // The counter keeps ids unique even when the clock is coarse (Windows)
+        id: 'g${DateTime.now().microsecondsSinceEpoch}_${_counter++}',
         productId: productId,
         quantity: quantity,
         color: c,

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_colors.dart';
 
-/// AsyncValue (loading / error / data) এক জায়গায় handle করে
+/// Handles AsyncValue (loading / error / data) in one place
 class AsyncView<T> extends StatelessWidget {
   final AsyncValue<T> value;
   final Widget Function(T data) builder;
@@ -26,7 +26,7 @@ class AsyncView<T> extends StatelessWidget {
       error: (e, _) => Center(
         child: Padding(
           padding: const EdgeInsets.all(8),
-          // জায়গা কম হলে (যেমন Home এর category সারি) লেখা ছোট হয়ে ঢোকে, overflow হয় না
+          // When space is tight (e.g. the Home category row) the text shrinks instead of overflowing
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Column(
@@ -38,7 +38,7 @@ class AsyncView<T> extends StatelessWidget {
                   style: const TextStyle(color: AppColors.textLight, fontSize: 13),
                 ),
                 if (onRetry != null)
-                  TextButton(onPressed: onRetry, child: const Text('আবার চেষ্টা করুন')),
+                  TextButton(onPressed: onRetry, child: const Text('Try again')),
               ],
             ),
           ),

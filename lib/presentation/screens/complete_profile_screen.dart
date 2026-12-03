@@ -2,25 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_colors.dart';
-import '../../core/utils/ui_utils.dart';
 import '../../core/utils/validators.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/login_guard.dart';
 import '../widgets/primary_button.dart';
-import 'otp_screen.dart';
 
-/// "Complete Profile" পর্দা: signup API call করে, তারপর OTP পর্দায় যায়
+/// "Complete Profile" screen: creates the account, verifies the OTP and signs in.
 class CompleteProfileScreen extends ConsumerStatefulWidget {
   final String email;
-  final String password;
+  final String otp;
 
-  const CompleteProfileScreen({
-    super.key,
-    required this.email,
-    required this.password,
-  });
+  const CompleteProfileScreen({super.key, required this.email, required this.otp});
 
   @override
   ConsumerState<CompleteProfileScreen> createState() =>
@@ -45,21 +39,15 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
 
   Future<void> _complete() async {
     if (!_form.currentState!.validate()) return;
-    await ref.read(authProvider.notifier).signup({
+    await ref.read(authProvider.notifier).register({
       'first_name': _first.text.trim(),
       'last_name': _last.text.trim(),
       'email': widget.email,
-      'password': widget.password,
       'phone': _phone.text.trim(),
       'city': _city.text.trim(),
       'address': _address.text.trim(),
-    });
-    if (!mounted) return;
-    pushPage(
-      context,
-      OtpScreen(email: widget.email, password: widget.password),
-      name: authRoute,
-    );
+    }, widget.otp);
+    if (mounted) finishAuth(context);
   }
 
   @override

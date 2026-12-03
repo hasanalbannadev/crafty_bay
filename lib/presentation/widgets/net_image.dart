@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 
-/// Internet এর ছবি (cache সহ)। url খালি বা ভুল হলে একটা icon দেখায়
+/// Network image with caching. Shows an icon when the url is empty or broken
 class NetImage extends StatelessWidget {
   final String url;
   final BoxFit fit;

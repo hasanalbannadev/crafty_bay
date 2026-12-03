@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/utils/ui_utils.dart';
 
-/// teal রঙের বাটন। `onPressed` async হলে নিজে থেকে loading spinner দেখায়,
-/// আর কোনো error (exception) হলে snackbar এ message দেখায়।
+/// Teal button. When `onPressed` is async it shows a loading spinner,
+/// and it shows an exception message in a snackbar.
 class PrimaryButton extends StatefulWidget {
   final String label;
   final FutureOr<void> Function()? onPressed;

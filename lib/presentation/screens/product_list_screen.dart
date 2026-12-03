@@ -5,7 +5,7 @@ import '../providers/product_providers.dart';
 import '../widgets/async_view.dart';
 import '../widgets/product_grid.dart';
 
-/// Category / Brand / Popular-Special-New এর product তালিকা (Electronics পর্দা)
+/// Product list for a category, brand or Popular / Special / New (the Electronics screen)
 class ProductListScreen extends ConsumerWidget {
   final String title;
   final String? category;
@@ -35,7 +35,7 @@ class ProductListScreen extends ConsumerWidget {
             ? ref.invalidate(homeProductsProvider(t))
             : ref.invalidate(productsProvider(query)),
         builder: (list) => list.isEmpty
-            ? const Center(child: Text('কোনো product নেই'))
+            ? const Center(child: Text('No products found'))
             : ProductGrid(products: list),
       ),
     );

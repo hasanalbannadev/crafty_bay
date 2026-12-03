@@ -4,7 +4,7 @@ abstract class OrderRepository {
   Future<List<OrderEntity>> getOrders();
   Future<OrderEntity> getOrder(String id);
 
-  /// Order তৈরি করে। `ssl` payment হলে payment page এর URL ফেরত দেয়, `cod` হলে null
+  /// Creates an order. Returns the payment page URL for `ssl` and null for `cod`
   Future<String?> createOrder({
     required String paymentMethod,
     required ShippingAddress shipping,

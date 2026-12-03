@@ -5,7 +5,7 @@ import '../providers/auth_provider.dart';
 import 'main_shell.dart';
 import 'splash_screen.dart';
 
-/// App এর প্রথম পর্দা: Splash এর পর সরাসরি Home (guest ও দেখতে পারে)
+/// First screen: the splash, then Home (guests can browse too)
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key});
 
@@ -22,7 +22,7 @@ class AuthGate extends ConsumerWidget {
         onRetry: () => ref.invalidate(authProvider),
       );
     }
-    // Login ছাড়াই সবাই Home দেখতে পারে; login লাগে শুধু checkout এ
+    // Everyone can browse without a login; signing in is only needed at checkout
     return const MainShell();
   }
 }

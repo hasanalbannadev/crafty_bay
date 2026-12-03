@@ -19,7 +19,13 @@ class ProductModel extends ProductEntity {
     required super.quantity,
   });
 
-  /// `raw` Map হতে পারে, অথবা populate না হলে শুধু id (String)
+  static List<String> _photos(Map<String, dynamic> j) {
+    final list = imageList(j['photos'] ?? j['images'] ?? j['gallery']);
+    if (list.isNotEmpty) return list;
+    return imageList(j['thumbnail'] ?? j['photo'] ?? j['image']);
+  }
+
+  /// `raw` is a Map, or just an id String when the server did not populate it
   factory ProductModel.fromJson(dynamic raw) {
     final j = raw is Map
         ? Map<String, dynamic>.from(raw)
@@ -36,7 +42,7 @@ class ProductModel extends ProductEntity {
       categoryIds: cats is List
           ? cats.map((e) => idOf(e) ?? '').toList()
           : <String>[],
-      photos: toStringList(j['photos']),
+      photos: _photos(j),
       colors: toStringList(j['colors']),
       sizes: toStringList(j['sizes']),
       tags: toStringList(j['tags']),

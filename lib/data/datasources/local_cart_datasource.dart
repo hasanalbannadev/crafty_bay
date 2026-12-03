@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Guest এর cart এর এক লাইন (শুধু product id + পছন্দ, দাম server থেকে আনা হয়)
+/// One guest cart line (product id + choices only; the price comes from the server)
 class LocalCartLine {
   final String id, productId, color, size;
   final int quantity;
@@ -35,7 +35,7 @@ class LocalCartLine {
       );
 }
 
-/// Login ছাড়া cart ফোনের SharedPreferences এ থাকে
+/// The cart of a signed out user lives in the phone's SharedPreferences
 class LocalCartDataSource {
   static const _key = 'guest_cart';
   final SharedPreferences _prefs;
@@ -49,7 +49,7 @@ class LocalCartDataSource {
           .map((e) => LocalCartLine.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
     } catch (_) {
-      return []; // নষ্ট data হলে খালি cart
+      return []; // Corrupted data gives an empty cart
     }
   }
 

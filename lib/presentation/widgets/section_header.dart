@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 
-/// "All Categories ........ See All" লাইন
+/// "All Categories ........ See All" row
 class SectionHeader extends StatelessWidget {
   final String title;
   final VoidCallback onSeeAll;

@@ -1,4 +1,4 @@
-/// API call fail করলে এই exception ছোঁড়া হয়, message সরাসরি user কে দেখানো যায়
+/// Thrown when an API call fails; the message can be shown to the user as is
 class ApiException implements Exception {
   final String message;
   final int? statusCode;

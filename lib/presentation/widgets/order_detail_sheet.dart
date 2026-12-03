@@ -7,7 +7,7 @@ import '../../domain/entities/order_entity.dart';
 import '../providers/order_provider.dart';
 import 'async_view.dart';
 
-/// একটা order এর বিস্তারিত নিচ থেকে উঠে আসা sheet এ দেখায় (read-order)
+/// Shows the details of one order in a bottom sheet (read-order)
 void showOrderDetail(BuildContext context, String orderId) {
   showModalBottomSheet<void>(
     context: context,

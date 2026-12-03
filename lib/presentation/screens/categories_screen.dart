@@ -19,7 +19,7 @@ class CategoriesScreen extends ConsumerWidget {
         value: categories,
         onRetry: () => ref.invalidate(categoriesProvider),
         builder: (list) => list.isEmpty
-            ? const Center(child: Text('কোনো category নেই'))
+            ? const Center(child: Text('No categories found'))
             : GridView.builder(
                 padding: const EdgeInsets.all(16),
                 itemCount: list.length,

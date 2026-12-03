@@ -29,28 +29,33 @@ import '../../domain/repositories/product_repository.dart';
 import '../../domain/repositories/review_repository.dart';
 import '../../domain/repositories/wishlist_repository.dart';
 
-/// এখানে data layer কে domain এর interface এর সাথে জোড়া লাগানো হয়
-/// (UI শুধু interface চেনে, Impl চেনে না)
+/// Wires the data layer to the domain interfaces
+/// (the UI only knows the interfaces, never the implementations)
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) =>
     AuthRepositoryImpl(
       AuthRemoteDataSource(ref.watch(apiClientProvider)),
       ref.watch(tokenStorageProvider),
+      ref.watch(addressStorageProvider),
     ));
 
 final catalogRepositoryProvider = Provider<CatalogRepository>((ref) =>
     CatalogRepositoryImpl(CatalogRemoteDataSource(ref.watch(apiClientProvider))));
 
-final productRepositoryProvider = Provider<ProductRepository>((ref) =>
-    ProductRepositoryImpl(ProductRemoteDataSource(ref.watch(apiClientProvider))));
+final _productSourceProvider = Provider<ProductRemoteDataSource>(
+    (ref) => ProductRemoteDataSource(ref.watch(apiClientProvider)));
+
+final productRepositoryProvider = Provider<ProductRepository>(
+    (ref) => ProductRepositoryImpl(ref.watch(_productSourceProvider)));
 
 final reviewRepositoryProvider = Provider<ReviewRepository>((ref) =>
     ReviewRepositoryImpl(ReviewRemoteDataSource(ref.watch(apiClientProvider))));
 
 final cartRepositoryProvider = Provider<CartRepository>((ref) =>
-    CartRepositoryImpl(CartRemoteDataSource(ref.watch(apiClientProvider))));
+    CartRepositoryImpl(CartRemoteDataSource(
+        ref.watch(apiClientProvider), ref.watch(_productSourceProvider))));
 
-/// Login ছাড়া user এর cart (ফোনে)
+/// Cart of a user who is not signed in (stored on the phone)
 final guestCartRepositoryProvider = Provider<GuestCartRepository>((ref) =>
     GuestCartRepositoryImpl(
       LocalCartDataSource(ref.watch(sharedPrefsProvider)),
@@ -58,8 +63,8 @@ final guestCartRepositoryProvider = Provider<GuestCartRepository>((ref) =>
     ));
 
 final wishlistRepositoryProvider = Provider<WishlistRepository>((ref) =>
-    WishlistRepositoryImpl(
-        WishlistRemoteDataSource(ref.watch(apiClientProvider))));
+    WishlistRepositoryImpl(WishlistRemoteDataSource(
+        ref.watch(apiClientProvider), ref.watch(_productSourceProvider))));
 
 final orderRepositoryProvider = Provider<OrderRepository>((ref) =>
     OrderRepositoryImpl(OrderRemoteDataSource(ref.watch(apiClientProvider))));

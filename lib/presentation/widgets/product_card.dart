@@ -7,7 +7,7 @@ import '../screens/product_details_screen.dart';
 import 'net_image.dart';
 import 'wishlist_button.dart';
 
-/// ছোট product card (Home, Wish List, Category list সব জায়গায় এটাই)
+/// Small product card (used on Home, the wish list and category lists)
 class ProductCard extends StatelessWidget {
   final ProductEntity product;
 

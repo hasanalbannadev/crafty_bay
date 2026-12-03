@@ -6,7 +6,7 @@ import '../../core/utils/ui_utils.dart';
 import '../providers/wishlist_provider.dart';
 import 'login_guard.dart';
 
-/// ছোট teal বক্সের ভিতরে heart। চাপলে wishlist এ যোগ / বাদ হয়
+/// Heart inside a small teal box. Tap to add to or remove from the wishlist
 class WishlistButton extends ConsumerWidget {
   final String productId;
   final double size;
@@ -21,7 +21,7 @@ class WishlistButton extends ConsumerWidget {
       onTap: () async {
         try {
           if (!await ensureLoggedIn(context)) return;
-          // login এর পর wishlist নতুন করে আসা পর্যন্ত অপেক্ষা
+          // Wait until the wishlist has reloaded after signing in
           await ref.read(wishlistProvider.future);
           await ref.read(wishlistProvider.notifier).toggle(productId);
         } catch (e) {

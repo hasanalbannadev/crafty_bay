@@ -7,7 +7,7 @@ import '../screens/search_screen.dart';
 import 'app_logo.dart';
 import 'login_guard.dart';
 
-/// Home এর উপরের অংশ: logo, তিনটা গোল icon, আর search box
+/// Top of Home: logo, three round icons and the search box
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
 
@@ -28,9 +28,9 @@ class HomeHeader extends StatelessWidget {
           }
         }),
         const SizedBox(width: 8),
-        _RoundIcon(Icons.call_outlined, () => showMessage(context, 'Support শীঘ্রই আসছে')),
+        _RoundIcon(Icons.call_outlined, () => showMessage(context, 'Support is coming soon')),
         const SizedBox(width: 8),
-        _RoundIcon(Icons.notifications_none, () => showMessage(context, 'কোনো নতুন notification নেই')),
+        _RoundIcon(Icons.notifications_none, () => showMessage(context, 'No new notifications')),
       ]),
       const SizedBox(height: 14),
       TextField(

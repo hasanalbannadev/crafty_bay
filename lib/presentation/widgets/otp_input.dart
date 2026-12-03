@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// ৪ ঘরের OTP input। এক ঘর পূরণ হলে নিজে থেকে পরের ঘরে যায়
+/// 4 box OTP input. Focus moves to the next box after each digit
 class OtpInput extends StatefulWidget {
   final ValueChanged<String> onChanged;
 

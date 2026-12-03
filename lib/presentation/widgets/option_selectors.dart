@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/utils/ui_utils.dart';
 
-/// Product এর color বাছাই (গোল রঙিন বৃত্ত, নির্বাচিতটায় টিক চিহ্ন)
+/// Color picker for a product (round swatches, a check mark on the selected one)
 class ColorSelector extends StatelessWidget {
   final List<String> colors;
   final String selected;
@@ -41,7 +41,7 @@ class ColorSelector extends StatelessWidget {
   }
 }
 
-/// Product এর size বাছাই (গোল chip)
+/// Size picker for a product (round chips)
 class SizeSelector extends StatelessWidget {
   final List<String> sizes;
   final String selected;

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../domain/entities/review_entity.dart';
 
-/// একটা review card। নিজের review হলে edit / delete icon দেখায়
+/// One review card. Shows edit / delete icons for the user's own review
 class ReviewTile extends StatelessWidget {
   final ReviewEntity review;
   final bool mine;

@@ -13,7 +13,7 @@ class ShippingAddress {
 class OrderEntity {
   final String id, status, paymentMethod, createdAt, transactionId;
   final double totalAmount;
-  final List<String> itemLines; // "Shoe × 2" এই ধরনের লাইন
+  final List<String> itemLines; // Lines like "Shoe × 2"
   final ShippingAddress shipping;
 
   const OrderEntity({
@@ -27,7 +27,7 @@ class OrderEntity {
     this.transactionId = '',
   });
 
-  /// pending / confirmed / processing থাকলে cancel করা যায়
+  /// An order can be cancelled while pending / confirmed / processing
   bool get canCancel => ['pending', 'confirmed', 'processing']
       .contains(status.toLowerCase());
 }

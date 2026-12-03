@@ -7,7 +7,7 @@ class AuthRemoteDataSource {
   final ApiClient _api;
   const AuthRemoteDataSource(this._api);
 
-  /// Raw response ফেরত দেয়, কারণ token টা ভিতর থেকে বের করতে হবে
+  /// Returns the raw response because the token has to be found inside it
   Future<dynamic> login(String email, String password) => _api
       .post(ApiConstants.login, data: {'email': email, 'password': password});
 

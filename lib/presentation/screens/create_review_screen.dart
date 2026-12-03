@@ -11,7 +11,7 @@ import '../widgets/app_bottom_nav.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/primary_button.dart';
 
-/// Review লেখার পর্দা। `existing` দিলে সেটা edit হয় (update-review API)
+/// Screen for writing a review. Pass `existing` to edit it (update-review API)
 class CreateReviewScreen extends ConsumerStatefulWidget {
   final String productId;
   final ReviewEntity? existing;
@@ -46,7 +46,7 @@ class _CreateReviewScreenState extends ConsumerState<CreateReviewScreen> {
 
   Future<void> _submit() async {
     final text = _comment.text.trim();
-    if (text.isEmpty) throw const ApiException('Review লিখুন');
+    if (text.isEmpty) throw const ApiException('Write a review first');
 
     final repo = ref.read(reviewRepositoryProvider);
     final old = widget.existing;

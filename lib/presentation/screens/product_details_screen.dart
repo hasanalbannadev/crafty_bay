@@ -55,7 +55,7 @@ class _DetailsBodyState extends ConsumerState<_DetailsBody> {
   Future<void> _addToCart() async {
     await ref.read(cartProvider.notifier).add(widget.product.id,
         quantity: _qty, color: _color, size: _size);
-    if (mounted) showMessage(context, 'Cart এ যোগ হয়েছে');
+    if (mounted) showMessage(context, 'Added to cart');
   }
 
   @override

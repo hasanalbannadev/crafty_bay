@@ -1,6 +1,10 @@
-/// Postman collection এর সব endpoint এক জায়গায়
+/// All endpoints of the Postman collection in one place
 class ApiConstants {
-  static const baseUrl = 'https://ecom-rs8e.onrender.com/api';
+  static const origin = 'https://ecom-rs8e.onrender.com';
+  static const baseUrl = '$origin/api';
+
+  /// The order API requires a redirect URL for online payments.
+  static const paymentRedirect = 'https://jsonplaceholder.typicode.com/posts';
 
   // Auth
   static const login = '/auth/login';
@@ -10,23 +14,23 @@ class ApiConstants {
   static const profile = '/auth/profile';
 
   // Catalog
-  static const brands = '/brands'; // POST এর জন্য /brand
+  static const brands = '/brands'; // POST uses /brand
   static const brand = '/brand';
-  static const categories = '/categories'; // POST এর জন্য /category
+  static const categories = '/categories'; // POST uses /category
   static const category = '/category';
-  static const slides = '/slides'; // POST এর জন্য /slide
+  static const slides = '/slides'; // POST uses /slide
   static const slide = '/slide';
-  static const products = '/products'; // POST এর জন্য /product
+  static const products = '/products'; // POST uses /product
   static const product = '/product';
 
   // Review
-  static const reviews = '/reviews'; // POST এর জন্য /review
+  static const reviews = '/reviews'; // POST uses /review
   static const review = '/review';
 
   // Cart, Wishlist, Order
   static const cart = '/cart';
   static const wishlist = '/wishlist';
-  static const orders = '/orders'; // POST এর জন্য /order
+  static const orders = '/orders'; // POST uses /order
   static const order = '/order';
-  static const orderTransaction = '/orders/transaction'; // payment যাচাই
+  static const orderTransaction = '/orders/transaction'; // payment verification
 }

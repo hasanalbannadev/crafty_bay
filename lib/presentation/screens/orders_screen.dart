@@ -10,7 +10,7 @@ import '../providers/repository_providers.dart';
 import '../widgets/async_view.dart';
 import '../widgets/order_detail_sheet.dart';
 
-/// "My Orders" তালিকা (order-list)। চাপলে details, cancel করা যায় (cancel-order)
+/// "My Orders" list (order-list). Tap for details; orders can be cancelled (cancel-order)
 class OrdersScreen extends ConsumerWidget {
   const OrdersScreen({super.key});
 
@@ -24,7 +24,7 @@ class OrdersScreen extends ConsumerWidget {
         value: orders,
         onRetry: () => ref.invalidate(ordersProvider),
         builder: (list) => list.isEmpty
-            ? const Center(child: Text('এখনো কোনো order নেই'))
+            ? const Center(child: Text('You have no orders yet'))
             : ListView.separated(
                 padding: const EdgeInsets.all(16),
                 itemCount: list.length,
@@ -45,7 +45,7 @@ class _OrderCard extends ConsumerWidget {
     try {
       await CancelOrderUseCase(ref.read(orderRepositoryProvider))(order.id);
       ref.invalidate(ordersProvider);
-      if (context.mounted) showMessage(context, 'Order cancel হয়েছে');
+      if (context.mounted) showMessage(context, 'Order cancelled');
     } catch (e) {
       if (context.mounted) showMessage(context, e, error: true);
     }

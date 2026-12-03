@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Design এর মতো teal border এর input field
+/// Input field with the teal border from the design
 class AppTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hint;

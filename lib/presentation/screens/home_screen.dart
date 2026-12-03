@@ -21,7 +21,7 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
-          // নিচে টেনে refresh করলে সব data আবার আসে
+          // Pull down to reload all data
           onRefresh: () async {
             ref.invalidate(slidesProvider);
             ref.invalidate(categoriesProvider);

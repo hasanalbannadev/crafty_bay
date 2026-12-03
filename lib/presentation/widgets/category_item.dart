@@ -6,7 +6,7 @@ import '../../domain/entities/category_entity.dart';
 import '../screens/product_list_screen.dart';
 import 'net_image.dart';
 
-/// গোল কোণার বক্সে icon + নিচে নাম (Electronics, Food ...)
+/// Rounded box with an icon and the name below (Electronics, Food ...)
 class CategoryItem extends StatelessWidget {
   final CategoryEntity category;
 

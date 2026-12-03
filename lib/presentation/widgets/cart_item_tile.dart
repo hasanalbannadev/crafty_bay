@@ -8,7 +8,7 @@ import '../providers/cart_provider.dart';
 import 'net_image.dart';
 import 'qty_stepper.dart';
 
-/// Cart এর একটা সারি: ছবি, নাম, color/size, দাম, qty বাড়ানো-কমানো, delete
+/// One cart row: image, name, color/size, price, quantity buttons, delete
 class CartItemTile extends ConsumerWidget {
   final CartItemEntity item;
 

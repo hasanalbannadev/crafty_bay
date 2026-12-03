@@ -22,7 +22,7 @@ class SplashScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(children: [
                 Text(error!, textAlign: TextAlign.center),
-                TextButton(onPressed: onRetry, child: const Text('আবার চেষ্টা করুন')),
+                TextButton(onPressed: onRetry, child: const Text('Try again')),
               ]),
             ),
           const SizedBox(height: 16),

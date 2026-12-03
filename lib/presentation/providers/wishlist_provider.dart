@@ -11,13 +11,13 @@ class WishlistNotifier extends AsyncNotifier<List<WishlistItemEntity>> {
 
   @override
   Future<List<WishlistItemEntity>> build() async {
-    // Guest এর wishlist নেই; login/logout হলে নিজে থেকে নতুন করে আসে
+    // Guests have no wishlist; it reloads by itself on sign in and sign out
     final userId = ref.watch(authProvider.select((a) => a.valueOrNull?.id));
     if (userId == null) return [];
     return GetWishlistUseCase(_repo)();
   }
 
-  /// Wishlist এ থাকলে সরায়, না থাকলে যোগ করে
+  /// Removes the product if it is in the wishlist, otherwise adds it
   Future<void> toggle(String productId) async {
     final items = state.valueOrNull ?? [];
     final existing = items.where((w) => w.product.id == productId);
@@ -35,7 +35,7 @@ final wishlistProvider =
     AsyncNotifierProvider<WishlistNotifier, List<WishlistItemEntity>>(
         WishlistNotifier.new);
 
-/// কোনো product wishlist এ আছে কিনা
+/// Whether a product is in the wishlist
 final isWishedProvider = Provider.family<bool, String>((ref, productId) {
   final items = ref.watch(wishlistProvider).valueOrNull ?? [];
   return items.any((w) => w.product.id == productId);

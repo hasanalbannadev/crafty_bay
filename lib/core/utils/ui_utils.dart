@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_colors.dart';
 
-/// নতুন page খোলার shortcut
-/// `name` দিলে route এর নাম থাকে (login এর পর্দাগুলো একসাথে বন্ধ করতে লাগে)
+/// Shortcut for opening a new page
+/// With `name` the route gets a name (used to close all sign in screens together)
 Future<T?> pushPage<T>(BuildContext context, Widget page, {String? name}) =>
     Navigator.of(context).push<T>(MaterialPageRoute(
       settings: RouteSettings(name: name),
       builder: (_) => page,
     ));
 
-/// নিচে ছোট message (snackbar) দেখায়
+/// Shows a small message (snackbar) at the bottom
 void showMessage(BuildContext context, Object message, {bool error = false}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -23,7 +23,7 @@ void showMessage(BuildContext context, Object message, {bool error = false}) {
 
 String money(double v) => '\$${v.toStringAsFixed(v % 1 == 0 ? 0 : 2)}';
 
-/// Product এর color (নাম অথবা hex) থেকে Flutter Color বানায়
+/// Builds a Flutter Color from a product color (a name or a hex value)
 Color colorFromName(String value) {
   const Map<String, Color> names = {
     'black': Colors.black,

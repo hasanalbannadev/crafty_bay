@@ -1,7 +1,7 @@
 import '../../core/constants/api_constants.dart';
 import '../../core/network/api_client.dart';
 
-/// Admin এর create / update / delete call গুলো
+/// Admin create / update / delete calls
 class AdminRemoteDataSource {
   final ApiClient _api;
   const AdminRemoteDataSource(this._api);

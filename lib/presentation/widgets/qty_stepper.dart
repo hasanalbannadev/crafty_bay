@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 
-/// "-  01  +" সংখ্যা বাড়ানো কমানোর ছোট control
+/// Small "-  01  +" control for changing a quantity
 class QtyStepper extends StatelessWidget {
   final int qty;
   final int minQty;

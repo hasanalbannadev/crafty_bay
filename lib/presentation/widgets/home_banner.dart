@@ -9,7 +9,7 @@ import '../screens/product_details_screen.dart';
 import '../screens/product_list_screen.dart';
 import 'net_image.dart';
 
-/// Home এর উপরের teal banner (slide API থেকে), নিচে dot indicator
+/// Teal banner at the top of Home (from the slide API) with dot indicators
 class HomeBanner extends ConsumerStatefulWidget {
   const HomeBanner({super.key});
 

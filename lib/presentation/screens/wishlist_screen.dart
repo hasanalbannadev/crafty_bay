@@ -25,14 +25,14 @@ class WishlistScreen extends ConsumerWidget {
               value: wishlist,
               onRetry: () => ref.invalidate(wishlistProvider),
               builder: (items) => items.isEmpty
-                  ? const Center(child: Text('Wish List খালি'))
+                  ? const Center(child: Text('Your wish list is empty'))
                   : ProductGrid(products: items.map((w) => w.product).toList()),
             ),
     );
   }
 }
 
-/// Login ছাড়া Wish List দেখাতে পারি না: login এর বাটন দেখায়
+/// The wish list needs a login, so guests see a sign in button
 class _GuestPrompt extends StatelessWidget {
   final Future<bool> Function() onLogin;
 
@@ -44,7 +44,7 @@ class _GuestPrompt extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('Wish List দেখতে login করুন'),
+          const Text('Sign in to see your wish list'),
           const SizedBox(height: 14),
           PrimaryButton(
             label: 'Login',

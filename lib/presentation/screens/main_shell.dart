@@ -8,7 +8,7 @@ import 'categories_screen.dart';
 import 'home_screen.dart';
 import 'wishlist_screen.dart';
 
-/// Bottom navigation সহ মূল কাঠামো: Home, Categories, Cart, Wish
+/// Main shell with the bottom navigation: Home, Categories, Cart, Wish
 class MainShell extends ConsumerWidget {
   const MainShell({super.key});
 
@@ -17,7 +17,7 @@ class MainShell extends ConsumerWidget {
     final index = ref.watch(navIndexProvider);
 
     return PopScope(
-      // Home ছাড়া অন্য tab এ back চাপলে Home এ যায়, app বন্ধ হয় না
+      // Back on any other tab goes to Home instead of closing the app
       canPop: index == 0,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) ref.read(navIndexProvider.notifier).state = 0;

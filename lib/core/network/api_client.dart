@@ -4,19 +4,19 @@ import '../constants/api_constants.dart';
 import '../storage/token_storage.dart';
 import 'api_exception.dart';
 
-/// Dio এর ছোট wrapper। সব request এ `token` header নিজে থেকে বসে যায়
-/// (Postman collection এ header এর নাম `token`, Authorization না)।
+/// Small Dio wrapper. Every request gets the `token` header automatically
+/// (the Postman collection names the header `token`, not Authorization).
 class ApiClient {
   final Dio _dio;
 
-  /// `dio` শুধু test এ fake server বসানোর জন্য, app এ দিতে হয় না
+  /// `dio` is only for injecting a fake in tests; the app does not pass it
   ApiClient(TokenStorage storage, {Dio? dio})
       : _dio = dio ??
             Dio(BaseOptions(
               baseUrl: ApiConstants.baseUrl,
-              // Render free server ঘুমিয়ে থাকলে প্রথম call ধীর হয়
-              connectTimeout: const Duration(seconds: 40),
-              receiveTimeout: const Duration(seconds: 40),
+              // A sleeping Render free server makes the first call slow
+              connectTimeout: const Duration(seconds: 60),
+              receiveTimeout: const Duration(seconds: 60),
               headers: {'Content-Type': 'application/json'},
             )) {
     _dio.interceptors.add(
@@ -41,7 +41,7 @@ class ApiClient {
 
   Future<dynamic> delete(String path) => _send(() => _dio.delete(path));
 
-  /// null বা খালি query param বাদ দেয়
+  /// Drops null or empty query parameters
   Map<String, dynamic>? _clean(Map<String, dynamic>? query) {
     if (query == null) return null;
     return Map.of(query)
@@ -67,11 +67,11 @@ class ApiClient {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.sendTimeout:
-        return 'Server সাড়া দিচ্ছে না, আবার চেষ্টা করুন';
+        return 'The server is not responding, please try again';
       case DioExceptionType.connectionError:
-        return 'ইন্টারনেট কানেকশন চেক করুন';
+        return 'Check your internet connection';
       default:
-        return 'কিছু একটা সমস্যা হয়েছে (${e.response?.statusCode ?? '-'})';
+        return 'Something went wrong (${e.response?.statusCode ?? '-'})';
     }
   }
 }

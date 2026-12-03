@@ -1,5 +1,5 @@
 name: crafty_bay
-description: CraftyBay e-commerce app (Clean Architecture + Riverpod)
+description: CraftyBay, a Flutter e-commerce app built with Clean Architecture and Riverpod.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -10,10 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_riverpod: ^2.5.1        # state management
-  dio: ^5.4.3+1                   # API call
-  shared_preferences: ^2.2.3      # token save
-  cached_network_image: ^3.3.1    # network image cache
-  url_launcher: ^6.3.0            # SSL payment page open
+  dio: ^5.4.3+1                   # HTTP client
+  shared_preferences: ^2.2.3      # token and guest cart storage
+  cached_network_image: ^3.3.1    # cached product images
 
 dev_dependencies:
   flutter_test:

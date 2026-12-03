@@ -44,7 +44,7 @@ class ReviewsScreen extends ConsumerWidget {
             value: reviews,
             onRetry: () => ref.invalidate(reviewsProvider(productId)),
             builder: (list) => list.isEmpty
-                ? const Center(child: Text('এখনো কোনো review নেই'))
+                ? const Center(child: Text('No reviews yet'))
                 : ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: list.length,
@@ -69,7 +69,7 @@ class ReviewsScreen extends ConsumerWidget {
               style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
           right: InkWell(
             onTap: () async {
-              // Review লিখতে login লাগে
+              // Writing a review needs a login
               if (await ensureLoggedIn(context) && context.mounted) {
                 pushPage(context, CreateReviewScreen(productId: productId));
               }

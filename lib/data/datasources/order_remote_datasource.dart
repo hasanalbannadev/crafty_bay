@@ -18,7 +18,7 @@ class OrderRemoteDataSource {
     return OrderModel.fromJson(asMap(body, ['order']));
   }
 
-  /// Raw response ফেরত দেয় (SSL হলে ভিতরে payment URL থাকে)
+  /// Returns the raw response (it holds the payment URL for SSL orders)
   Future<dynamic> create({
     required String paymentMethod,
     required ShippingAddress shipping,

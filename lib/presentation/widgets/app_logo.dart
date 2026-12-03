@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 
-/// CraftyBay logo (bag icon + নাম)। `horizontal` true হলে পাশাপাশি দেখায়
+/// CraftyBay logo (bag icon + name). With `horizontal` they sit side by side
 class AppLogo extends StatelessWidget {
   final double size;
   final bool horizontal;

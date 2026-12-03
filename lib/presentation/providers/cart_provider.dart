@@ -6,8 +6,8 @@ import '../../domain/usecases/cart_usecases.dart';
 import 'auth_provider.dart';
 import 'repository_providers.dart';
 
-/// Login না থাকলে cart ফোনে (guest), login থাকলে server এ।
-/// Login করার মুহূর্তে guest cart এর জিনিস server এ তুলে দেওয়া হয়।
+/// Without a login the cart lives on the phone (guest); with a login it lives on the server.
+/// When the user signs in, the guest cart items are copied to the server.
 class CartNotifier extends AsyncNotifier<List<CartItemEntity>> {
   bool get _loggedIn => ref.read(authProvider).valueOrNull != null;
 
