@@ -179,7 +179,6 @@ flutter run
 > **Good to know**
 > - The API runs on a free Render plan. After some inactivity the first request can take up to a minute while the server wakes up.
 > - If an image does not load in Chrome, try an Android emulator, a phone or Windows desktop. Browsers apply CORS rules to images from other servers.
-> - After `flutter create .`, delete the generated `test/widget_test.dart`. It refers to a `MyApp` class that this project does not have.
 
 ## 🧪 Testing
 
