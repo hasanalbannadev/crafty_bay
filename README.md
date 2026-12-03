@@ -169,13 +169,10 @@ The admin endpoints of the Postman collection are implemented in the data layer 
 git clone https://github.com/hasanalbannadev/crafty_bay.git
 cd crafty_bay
 
-# 2. Generate the platform folders once (android, ios, web, windows)
-flutter create . --project-name crafty_bay
-
-# 3. Install packages
+# 2. Install packages
 flutter pub get
 
-# 4. Run
+# 3. Run
 flutter run
 ```
 
